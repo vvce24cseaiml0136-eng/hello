@@ -8,17 +8,11 @@ pipeline {
         maven 'Maven3'
     }
 
-    environment {
-        DOCKER_IMAGE = 'hello'
-        DOCKER_USER = 'YOUR_DOCKERHUB_USERNAME'
-    }
-
     stages {
 
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/vvce24cseaiml0136-eng/hello.git'
+                checkout scm
             }
         }
 
@@ -36,7 +30,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -t %DOCKER_IMAGE%:latest .'
+                bat 'docker build -t hello1:latest .'
             }
         }
 
@@ -51,8 +45,11 @@ pipeline {
                 ]) {
                     bat '''
                     echo %DOCKER_TOKEN% | docker login -u %DOCKER_USER% --password-stdin
-                    docker tag hello:latest %DOCKER_USER%/hello:latest
-                    docker push %DOCKER_USER%/hello:latest
+
+                    docker tag hello1:latest %DOCKER_USER%/hello1:latest
+
+                    docker push %DOCKER_USER%/hello1:latest
+
                     docker logout
                     '''
                 }
@@ -62,11 +59,11 @@ pipeline {
 
     post {
         success {
-            echo 'Hello application successfully pushed to DockerHub!'
+            echo 'Successfully pushed hello1 image to DockerHub!'
         }
 
         failure {
-            echo 'Pipeline failed. Check the Jenkins console output.'
+            echo 'Pipeline failed. Check Console Output.'
         }
     }
 }
