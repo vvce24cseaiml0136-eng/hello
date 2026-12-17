@@ -18,7 +18,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/YOUR_GITHUB_USERNAME/hello.git'
+                    url: 'https://github.com/vvce24cseaiml0136-eng/hello.git'
             }
         }
 
